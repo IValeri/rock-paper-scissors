@@ -17,3 +17,9 @@ function getRandomNum(num) {
 }
 
 console.log(getComputerChoice());
+
+function getHumanChoice () {
+    return prompt("Make a choice:")
+}
+
+console.log(getHumanChoice());
