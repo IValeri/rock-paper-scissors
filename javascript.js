@@ -16,13 +16,55 @@ function getRandomNum(num) {
     return Math.floor(Math.random() * num);
 }
 
-console.log(getComputerChoice());
-
 function getHumanChoice () {
-    return prompt("Make a choice:")
+    let result = prompt("Make a choice:");
+    return result.toLowerCase();
 }
-
-console.log(getHumanChoice());
 
 let humanScore = 0;
 let computerScore = 0;
+
+let computerChoice = getComputerChoice();
+let humanChoice = getHumanChoice();
+
+function playRound(humanChoice, computerChoice) {
+
+    if ((computerChoice === "rock" && humanChoice === "paper") || 
+    (computerChoice === "scissors" && humanChoice === "rock") ||
+    (computerChoice === "paper" && humanChoice === "scissors")){
+        humanWin();
+    }
+    else if (computerChoice === humanChoice) {
+        draw();
+    }
+    else {
+        humanLose();
+    }
+}
+
+function humanWin () {
+    console.log ("You win! ");
+    printResult (humanChoice, computerChoice);
+}
+
+function humanLose () {
+    console.log ("You lose! ");
+    printResult (computerChoice, humanChoice);
+}
+
+function draw () {
+    console.log ("It is draw!")
+}
+
+function printResult (choice1, choice2) {
+    let result = `${choice1} beats ${choice2}.`;
+    let char = result.charAt(0);
+    char = char.toUpperCase();
+    let part = result.slice(1);
+    result = char + part;
+    console.log (result);
+}
+
+playRound(humanChoice, computerChoice);
+console.log (`Your choice: ${humanChoice}.`)
+console.log (`Computer choice: ${computerChoice}.`)
