@@ -26,6 +26,7 @@ let round = 0;
 
 let humanScore = 0;
 let computerScore = 0;
+let score;
 
 let computerChoice;
 let humanChoice;
@@ -74,7 +75,8 @@ function printResult(choice1, choice2) {
 }
 
 function printScore() {
-    console.log(`Score: ${humanScore}:${computerScore}`);
+    score = `Score: ${humanScore}:${computerScore}`
+    console.log(score);
 }
 
 function playGame() {
@@ -91,6 +93,23 @@ function playGame() {
         console.log(`Your choice: ${humanChoice}.`)
         console.log(`Computer choice: ${computerChoice}.`)
     }
+    showResults();
+}
+
+function showResults() {
+    console.log("---Results---");
+
+    if (humanScore > computerScore) {
+        console.log("Victory!")
+    }
+    else if (humanScore < computerScore) {
+        console.log("Defeat!")
+    }
+    else {
+        console.log("Draw!")
+    }
+
+    console.log("Total " + score);
 }
 
 playGame();
