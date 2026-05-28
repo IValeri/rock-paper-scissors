@@ -45,15 +45,20 @@ function playRound(humanChoice, computerChoice) {
 function humanWin () {
     console.log ("You win! ");
     printResult (humanChoice, computerChoice);
+    humanScore =+1;
+    printScore ();
 }
 
 function humanLose () {
     console.log ("You lose! ");
     printResult (computerChoice, humanChoice);
+    computerScore =+1;
+    printScore ();
 }
 
 function draw () {
     console.log ("It is draw!")
+    printScore ();
 }
 
 function printResult (choice1, choice2) {
@@ -63,6 +68,10 @@ function printResult (choice1, choice2) {
     let part = result.slice(1);
     result = char + part;
     console.log (result);
+}
+
+function printScore () {
+    console.log (`Score: ${humanScore}:${computerScore}`); 
 }
 
 playRound(humanChoice, computerChoice);
