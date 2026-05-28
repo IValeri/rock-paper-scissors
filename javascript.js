@@ -16,7 +16,7 @@ function getRandomNum(num) {
     return Math.floor(Math.random() * num);
 }
 
-function getHumanChoice () {
+function getHumanChoice() {
     let result = prompt("Make a choice:");
     return result.toLowerCase();
 }
@@ -24,14 +24,14 @@ function getHumanChoice () {
 let humanScore = 0;
 let computerScore = 0;
 
-let computerChoice = getComputerChoice();
-let humanChoice = getHumanChoice();
+let computerChoice;
+let humanChoice;
 
 function playRound(humanChoice, computerChoice) {
 
-    if ((computerChoice === "rock" && humanChoice === "paper") || 
-    (computerChoice === "scissors" && humanChoice === "rock") ||
-    (computerChoice === "paper" && humanChoice === "scissors")){
+    if ((computerChoice === "rock" && humanChoice === "paper") ||
+        (computerChoice === "scissors" && humanChoice === "rock") ||
+        (computerChoice === "paper" && humanChoice === "scissors")) {
         humanWin();
     }
     else if (computerChoice === humanChoice) {
@@ -42,38 +42,46 @@ function playRound(humanChoice, computerChoice) {
     }
 }
 
-function humanWin () {
-    console.log ("You win! ");
-    printResult (humanChoice, computerChoice);
-    humanScore =+1;
-    printScore ();
+function humanWin() {
+    console.log("You win! ");
+    printResult(humanChoice, computerChoice);
+    humanScore = +1;
+    printScore();
 }
 
-function humanLose () {
-    console.log ("You lose! ");
-    printResult (computerChoice, humanChoice);
-    computerScore =+1;
-    printScore ();
+function humanLose() {
+    console.log("You lose! ");
+    printResult(computerChoice, humanChoice);
+    computerScore = +1;
+    printScore();
 }
 
-function draw () {
-    console.log ("It is draw!")
-    printScore ();
+function draw() {
+    console.log("It is draw!")
+    printScore();
 }
 
-function printResult (choice1, choice2) {
+function printResult(choice1, choice2) {
     let result = `${choice1} beats ${choice2}.`;
     let char = result.charAt(0);
     char = char.toUpperCase();
     let part = result.slice(1);
     result = char + part;
-    console.log (result);
+    console.log(result);
 }
 
-function printScore () {
-    console.log (`Score: ${humanScore}:${computerScore}`); 
+function printScore() {
+    console.log(`Score: ${humanScore}:${computerScore}`);
 }
 
-playRound(humanChoice, computerChoice);
-console.log (`Your choice: ${humanChoice}.`)
-console.log (`Computer choice: ${computerChoice}.`)
+function playGame() {
+    for (let i = 0; i < 5; i++) {
+        humanChoice = getHumanChoice();
+        computerChoice = getComputerChoice();
+        playRound(humanChoice, computerChoice);
+        console.log(`Your choice: ${humanChoice}.`)
+        console.log(`Computer choice: ${computerChoice}.`)
+    }
+}
+
+playGame();
