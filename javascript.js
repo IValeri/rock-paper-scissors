@@ -21,6 +21,9 @@ function getHumanChoice() {
     return result.toLowerCase();
 }
 
+
+let round = 0;
+
 let humanScore = 0;
 let computerScore = 0;
 
@@ -76,9 +79,15 @@ function printScore() {
 
 function playGame() {
     for (let i = 0; i < 5; i++) {
+        
+        round++ ;
+        console.log(`---Round: ${round}---`);
+
         humanChoice = getHumanChoice();
         computerChoice = getComputerChoice();
+
         playRound(humanChoice, computerChoice);
+
         console.log(`Your choice: ${humanChoice}.`)
         console.log(`Computer choice: ${computerChoice}.`)
     }
