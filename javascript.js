@@ -48,14 +48,14 @@ function playRound(humanChoice, computerChoice) {
 function humanWin() {
     console.log("You win! ");
     printResult(humanChoice, computerChoice);
-    humanScore = +1;
+    humanScore ++;
     printScore();
 }
 
 function humanLose() {
     console.log("You lose! ");
     printResult(computerChoice, humanChoice);
-    computerScore = +1;
+    computerScore ++;
     printScore();
 }
 
