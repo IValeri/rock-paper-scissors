@@ -31,6 +31,8 @@ function playRound(event) {
     computerChoice = getComputerChoice();
 
     compareResults(humanChoice, computerChoice);
+    printPlayersChoices();
+    checkScore();
 }
 
 function compareResults(humanChoice, computerChoice) {
@@ -81,26 +83,20 @@ function printScore() {
     roundScore.textContent = (score);
 }
 
-function playGame() {
+function printPlayersChoices() {
     roundHumanChoice.textContent = (`Your choice: ${humanChoice}.`);
     roundComputerChoice.textContent = (`Computer choice: ${computerChoice}.`);
-    showResults();
 }
 
-function showResults() {
-    console.log("---Results---");
-
-    if (humanScore > computerScore) {
-        console.log("Victory!")
+function checkScore(){
+    if (humanScore == 5) {
+        gameResults.textContent = "Victory!";
+        buttons.remove();
     }
-    else if (humanScore < computerScore) {
-        console.log("Defeat!")
+    else if (computerScore == 5) {
+        gameResults.textContent = "Defeat!";
+        buttons.remove();
     }
-    else {
-        console.log("Draw!")
-    }
-
-    console.log("Total " + score);
 }
 
 const roundResults = document.querySelector("#roundResults");
@@ -108,6 +104,7 @@ const playersChoices = document.querySelector("#playersChoices");
 const roundScore = document.querySelector("#roundScore");
 const roundHumanChoice = document.querySelector("#roundHumanChoice");
 const roundComputerChoice = document.querySelector("#roundComputerChoice");
+const gameResults = document.querySelector("#gameResults");
 
 const buttons = document.querySelector("#buttons");
 buttons.addEventListener("click", playRound);
