@@ -16,11 +16,6 @@ function getRandomNum(num) {
     return Math.floor(Math.random() * num);
 }
 
-function getHumanChoice(event) {
-    return event.target.textContent;
-}
-
-
 let round = 0;
 
 let humanScore = 0;
@@ -31,7 +26,14 @@ let computerChoice;
 let humanChoice;
 
 function playRound(event) {
+    round =+ 1;
+    humanChoice = event.target.textContent;
+    computerChoice = getComputerChoice();
 
+    compareResults(humanChoice, computerChoice);
+}
+
+function compareResults(humanChoice, computerChoice) {
     if ((computerChoice === "rock" && humanChoice === "paper") ||
         (computerChoice === "scissors" && humanChoice === "rock") ||
         (computerChoice === "paper" && humanChoice === "scissors")) {
