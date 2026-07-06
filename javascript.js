@@ -16,9 +16,8 @@ function getRandomNum(num) {
     return Math.floor(Math.random() * num);
 }
 
-function getHumanChoice() {
-    let result = prompt("Make a choice:");
-    return result.toLowerCase();
+function getHumanChoice(event) {
+    return event.target.textContent;
 }
 
 
@@ -31,7 +30,7 @@ let score;
 let computerChoice;
 let humanChoice;
 
-function playRound(humanChoice, computerChoice) {
+function playRound(event) {
 
     if ((computerChoice === "rock" && humanChoice === "paper") ||
         (computerChoice === "scissors" && humanChoice === "rock") ||
@@ -80,19 +79,13 @@ function printScore() {
 }
 
 function playGame() {
-    for (let i = 0; i < 5; i++) {
-        
-        round++ ;
-        console.log(`---Round: ${round}---`);
+    humanChoice = getHumanChoice();
+    computerChoice = getComputerChoice();
 
-        humanChoice = getHumanChoice();
-        computerChoice = getComputerChoice();
+    playRound(humanChoice, computerChoice);
 
-        playRound(humanChoice, computerChoice);
-
-        console.log(`Your choice: ${humanChoice}.`)
-        console.log(`Computer choice: ${computerChoice}.`)
-    }
+    console.log(`Your choice: ${humanChoice}.`)
+    console.log(`Computer choice: ${computerChoice}.`)
     showResults();
 }
 
@@ -112,4 +105,5 @@ function showResults() {
     console.log("Total " + score);
 }
 
-playGame();
+const buttons = document.querySelector("#buttons");
+buttons.addEventListener("click", playRound);
