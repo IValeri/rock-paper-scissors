@@ -40,7 +40,7 @@ function compareResults(humanChoice, computerChoice) {
         humanWin();
     }
     else if (computerChoice === humanChoice) {
-        draw();
+        draw(computerChoice);
     }
     else {
         humanLose();
@@ -48,21 +48,22 @@ function compareResults(humanChoice, computerChoice) {
 }
 
 function humanWin() {
-    console.log("You win! ");
+    roundResults.textContent = ("You win! ");
     printResult(humanChoice, computerChoice);
     humanScore ++;
     printScore();
 }
 
 function humanLose() {
-    console.log("You lose! ");
+    roundResults.textContent = ("You lose! ");
     printResult(computerChoice, humanChoice);
     computerScore ++;
     printScore();
 }
 
-function draw() {
-    console.log("It is draw!")
+function draw(choice) {
+    roundResults.textContent = ("It is draw!")
+    playersChoices.textContent = `Both of you chose ${choice}` 
     printScore();
 }
 
@@ -72,22 +73,17 @@ function printResult(choice1, choice2) {
     char = char.toUpperCase();
     let part = result.slice(1);
     result = char + part;
-    console.log(result);
+    playersChoices.textContent = (result);
 }
 
 function printScore() {
     score = `Score: ${humanScore}:${computerScore}`
-    console.log(score);
+    roundScore.textContent = (score);
 }
 
 function playGame() {
-    humanChoice = getHumanChoice();
-    computerChoice = getComputerChoice();
-
-    playRound(humanChoice, computerChoice);
-
-    console.log(`Your choice: ${humanChoice}.`)
-    console.log(`Computer choice: ${computerChoice}.`)
+    roundHumanChoice.textContent = (`Your choice: ${humanChoice}.`);
+    roundComputerChoice.textContent = (`Computer choice: ${computerChoice}.`);
     showResults();
 }
 
@@ -106,6 +102,12 @@ function showResults() {
 
     console.log("Total " + score);
 }
+
+const roundResults = document.querySelector("#roundResults");
+const playersChoices = document.querySelector("#playersChoices");
+const roundScore = document.querySelector("#roundScore");
+const roundHumanChoice = document.querySelector("#roundHumanChoice");
+const roundComputerChoice = document.querySelector("#roundComputerChoice");
 
 const buttons = document.querySelector("#buttons");
 buttons.addEventListener("click", playRound);
