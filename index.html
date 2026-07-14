@@ -8,21 +8,25 @@
 </head>
 <body>
     <p class="description">This is a rock-paper-scissors game.</p>
-    <div id="buttons">
-        <button>rock</button>
-        <button>paper</button>
-        <button>scissors</button>
+    <div id="round">
+        <div id="buttons">
+            <button>rock</button>
+            <button>paper</button>
+            <button>scissors</button>
+        </div>
+        <div id="roundInfo">
+            <div>
+                <p id="roundResults"></p>
+                <p id="playersChoices"></p>
+                <p id="roundScore"></p>
+            </div>
+            <div>
+                <p id="roundHumanChoice"></p>
+                <p id="roundComputerChoice"></p>
+            </div>
+        </div>
     </div>
-    <div>
-        <p id="roundResults"></p>
-        <p id="playersChoices"></p>
-        <p id="roundScore"></p>
-    </div>
-    <div>
-        <p id="roundHumanChoice"></p>
-        <p id="roundComputerChoice"></p>
-    </div>
-    <div>
+    <div id="endGame">
         <p id="gameResults"></p>
     </div>
 </body>

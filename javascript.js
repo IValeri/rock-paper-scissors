@@ -16,8 +16,6 @@ function getRandomNum(num) {
     return Math.floor(Math.random() * num);
 }
 
-let round = 0;
-
 let humanScore = 0;
 let computerScore = 0;
 let score;
@@ -26,7 +24,7 @@ let computerChoice;
 let humanChoice;
 
 function playRound(event) {
-    round =+ 1;
+    round.appendChild(roundInfo);
     humanChoice = event.target.textContent;
     computerChoice = getComputerChoice();
 
@@ -91,12 +89,26 @@ function printPlayersChoices() {
 function checkScore(){
     if (humanScore == 5) {
         gameResults.textContent = "Victory!";
-        buttons.remove();
+        round.removeChild(buttons);
+        endGame.appendChild(playAgain);
     }
     else if (computerScore == 5) {
         gameResults.textContent = "Defeat!";
-        buttons.remove();
+        round.removeChild(buttons);
+        endGame.appendChild(playAgain);
     }
+}
+
+function startNewGame() {
+    round.appendChild(buttons);
+    endGame.removeChild(playAgain);
+
+    humanScore = 0;
+    computerScore = 0;
+    score = 0;
+
+    round.removeChild(roundInfo);
+    gameResults.textContent = "";
 }
 
 const roundResults = document.querySelector("#roundResults");
@@ -105,6 +117,15 @@ const roundScore = document.querySelector("#roundScore");
 const roundHumanChoice = document.querySelector("#roundHumanChoice");
 const roundComputerChoice = document.querySelector("#roundComputerChoice");
 const gameResults = document.querySelector("#gameResults");
+const round = document.querySelector("#round");
+const roundInfo = document.querySelector("#roundInfo");
 
 const buttons = document.querySelector("#buttons");
 buttons.addEventListener("click", playRound);
+
+const endGame = document.querySelector("#endGame");
+const playAgain = document.createElement("button");
+playAgain.setAttribute("id", "playAgain");
+playAgain.textContent = "Play again!";
+
+playAgain.addEventListener("click", startNewGame);
